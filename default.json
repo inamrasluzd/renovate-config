@@ -1,0 +1,38 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "timezone": "Asia/Singapore",
+  "rangeStrategy": "update-lockfile",
+  "dependencyDashboard": true,
+  "vulnerabilityAlerts": {
+    "enabled": true,
+    "labels": ["security"],
+    "automerge": true
+  },
+  "lockFileMaintenance": {
+    "enabled": true,
+    "automerge": true,
+    "schedule": ["before 6am on monday"]
+  },
+  "packageRules": [
+    {
+      "matchManagers": ["composer"],
+      "matchPackageNames": ["laravel/**", "livewire/**"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "laravel + livewire",
+      "automerge": true
+    },
+    {
+      "matchManagers": ["composer", "npm"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "non-major deps",
+      "automerge": true,
+      "minimumReleaseAge": "1 day"
+    },
+    {
+      "matchUpdateTypes": ["major"],
+      "automerge": false,
+      "labels": ["major — review me"]
+    }
+  ]
+}
